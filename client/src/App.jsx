@@ -3,6 +3,8 @@ import "./App.css";
 
 import HomePage from "./pages/HomePage.jsx";
 import ViewProductPage from "./pages/ViewProductPage.jsx";
+import { createContext } from "react";
+export const userDataContext = createContext({});
 
 function App() {
   const userData = {
@@ -10,14 +12,18 @@ function App() {
     avatar: "https://placedog.net/100/100",
     level: "platinum",
   };
+ 
 
   return (
     <div className="App">
       <Router>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/product/view/:id" element={<ViewProductPage />} />
-        </Routes>
+        <userDataContext.Provider value={userData}>
+          {" "}
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/product/view/:id" element={<ViewProductPage />} />
+          </Routes>{" "}
+        </userDataContext.Provider>
       </Router>
     </div>
   );
